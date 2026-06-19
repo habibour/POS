@@ -1,0 +1,43 @@
+{
+ "actions": [],
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": ["sku", "size", "color", "stock_qty"],
+ "fields": [
+  {
+   "fieldname": "sku",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "SKU",
+   "reqd": 1,
+   "description": "Unique identifier for this variant. Example: SHIRT-RED-XL"
+  },
+  {
+   "fieldname": "size",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Size",
+   "description": "S / M / L / XL / XXL or numeric: 28, 30, 32 ..."
+  },
+  {
+   "fieldname": "color",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "label": "Color"
+  },
+  {
+   "fieldname": "stock_qty",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Stock Qty",
+   "default": "0"
+  }
+ ],
+ "links": [],
+ "module": "Smart Pos",
+ "name": "POS Item Variant",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

@@ -1,0 +1,86 @@
+{
+ "actions": [],
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "istable": 1,
+ "field_order": [
+  "item",
+  "item_name",
+  "qty",
+  "rate",
+  "amount",
+  "col_break_variant",
+  "variant_sku",
+  "selected_size",
+  "selected_color"
+ ],
+ "fields": [
+  {
+   "fieldname": "item",
+   "fieldtype": "Link",
+   "in_list_view": 1,
+   "label": "Item",
+   "options": "POS Item",
+   "reqd": 1
+  },
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "fetch_from": "item.item_name",
+   "in_list_view": 1,
+   "label": "Item Name",
+   "read_only": 1
+  },
+  {
+   "fieldname": "qty",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Qty",
+   "reqd": 1,
+   "default": "1"
+  },
+  {
+   "fieldname": "rate",
+   "fieldtype": "Currency",
+   "fetch_from": "item.price",
+   "in_list_view": 1,
+   "label": "Rate",
+   "reqd": 1
+  },
+  {
+   "fieldname": "amount",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Amount",
+   "read_only": 1
+  },
+  {
+   "fieldname": "col_break_variant",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "variant_sku",
+   "fieldtype": "Data",
+   "label": "Variant SKU",
+   "description": "SKU of the selected variant (e.g. SHIRT-RED-XL). Blank for non-variant items."
+  },
+  {
+   "fieldname": "selected_size",
+   "fieldtype": "Data",
+   "label": "Size",
+   "description": "Captured from VariantPickerModal in the frontend."
+  },
+  {
+   "fieldname": "selected_color",
+   "fieldtype": "Data",
+   "label": "Color",
+   "description": "Captured from VariantPickerModal in the frontend."
+  }
+ ],
+ "links": [],
+ "module": "Smart Pos",
+ "name": "POS Order Item",
+ "permissions": [],
+ "sort_field": "modified",
+ "sort_order": "DESC"
+}

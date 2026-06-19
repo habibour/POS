@@ -1,0 +1,26 @@
+# Environment
+.env
+frontend/.env
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+dist/
+build/
+.pytest_cache/
+.ruff_cache/
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Frappe Docker (cloned separately, not part of this repo)
+frappe_docker/
+
+# OS
+.DS_Store
+*.swp
+
+# Local-only project notes
+CLAUDE.md

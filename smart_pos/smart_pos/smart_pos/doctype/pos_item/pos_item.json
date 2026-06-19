@@ -1,0 +1,142 @@
+{
+ "actions": [],
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "item_name",
+  "category",
+  "price",
+  "col_break_info",
+  "is_active",
+  "has_variants",
+  "stock_qty",
+  "low_stock_threshold",
+  "section_break_desc",
+  "description",
+  "section_break_variants",
+  "variants",
+  "section_break_ai",
+  "embedding"
+ ],
+ "fields": [
+  {
+   "fieldname": "item_name",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Item Name",
+   "reqd": 1,
+   "unique": 1
+  },
+  {
+   "fieldname": "category",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Category"
+  },
+  {
+   "fieldname": "price",
+   "fieldtype": "Currency",
+   "in_list_view": 1,
+   "label": "Price",
+   "reqd": 1
+  },
+  {
+   "fieldname": "col_break_info",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "has_variants",
+   "fieldtype": "Check",
+   "label": "Has Variants",
+   "default": "0",
+   "description": "Turn on to manage size and colour variants with separate stock levels."
+  },
+  {
+   "fieldname": "stock_qty",
+   "fieldtype": "Int",
+   "in_list_view": 1,
+   "label": "Stock Qty",
+   "default": "0",
+   "depends_on": "eval:doc.has_variants == 0",
+   "description": "Only used when Has Variants is off."
+  },
+  {
+   "fieldname": "low_stock_threshold",
+   "fieldtype": "Int",
+   "label": "Low Stock Threshold",
+   "default": "10",
+   "description": "Daily alert fires when stock drops below this number."
+  },
+  {
+   "fieldname": "section_break_desc",
+   "fieldtype": "Section Break",
+   "label": "Description"
+  },
+  {
+   "fieldname": "description",
+   "fieldtype": "Long Text",
+   "label": "Description"
+  },
+  {
+   "fieldname": "section_break_variants",
+   "fieldtype": "Section Break",
+   "label": "Variants",
+   "depends_on": "eval:doc.has_variants == 1",
+   "collapsible": 0
+  },
+  {
+   "fieldname": "variants",
+   "fieldtype": "Table",
+   "label": "Variants",
+   "options": "POS Item Variant",
+   "depends_on": "eval:doc.has_variants == 1"
+  },
+  {
+   "fieldname": "section_break_ai",
+   "fieldtype": "Section Break",
+   "label": "AI",
+   "collapsible": 1
+  },
+  {
+   "fieldname": "embedding",
+   "fieldtype": "Long Text",
+   "label": "Embedding Vector",
+   "read_only": 1,
+   "description": "Generated automatically on save. Do not edit manually."
+  }
+ ],
+ "links": [],
+ "module": "Smart Pos",
+ "name": "POS Item",
+ "naming_rule": "By fieldname",
+ "autoname": "field:item_name",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "export": 1,
+   "print": 1,
+   "read": 1,
+   "report": 1,
+   "role": "System Manager",
+   "share": 1,
+   "write": 1
+  },
+  {
+   "read": 1,
+   "role": "All"
+  }
+ ],
+ "search_fields": "item_name,category",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

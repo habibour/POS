@@ -1,0 +1,105 @@
+{
+ "actions": [],
+ "doctype": "DocType",
+ "engine": "InnoDB",
+ "field_order": [
+  "coupon_code",
+  "discount_type",
+  "discount_value",
+  "col_break_1",
+  "is_active",
+  "usage_limit",
+  "used_count",
+  "section_break_conditions",
+  "min_order_amount",
+  "expiry_date"
+ ],
+ "fields": [
+  {
+   "fieldname": "coupon_code",
+   "fieldtype": "Data",
+   "in_list_view": 1,
+   "in_standard_filter": 1,
+   "label": "Coupon Code",
+   "reqd": 1,
+   "unique": 1,
+   "description": "Case-insensitive code that customers enter at checkout. Example: SAVE10"
+  },
+  {
+   "fieldname": "discount_type",
+   "fieldtype": "Select",
+   "in_list_view": 1,
+   "label": "Discount Type",
+   "options": "Percentage\nFlat Amount",
+   "reqd": 1,
+   "default": "Percentage"
+  },
+  {
+   "fieldname": "discount_value",
+   "fieldtype": "Float",
+   "in_list_view": 1,
+   "label": "Discount Value",
+   "reqd": 1,
+   "description": "For Percentage: enter 10 for 10%. For Flat Amount: enter the BDT amount."
+  },
+  {
+   "fieldname": "col_break_1",
+   "fieldtype": "Column Break"
+  },
+  {
+   "fieldname": "is_active",
+   "fieldtype": "Check",
+   "label": "Is Active",
+   "default": "1"
+  },
+  {
+   "fieldname": "usage_limit",
+   "fieldtype": "Int",
+   "label": "Usage Limit",
+   "default": "0",
+   "description": "Maximum number of times this coupon can be used. 0 means unlimited."
+  },
+  {
+   "fieldname": "used_count",
+   "fieldtype": "Int",
+   "label": "Times Used",
+   "read_only": 1,
+   "default": "0"
+  },
+  {
+   "fieldname": "section_break_conditions",
+   "fieldtype": "Section Break",
+   "label": "Conditions"
+  },
+  {
+   "fieldname": "min_order_amount",
+   "fieldtype": "Currency",
+   "label": "Minimum Order Amount",
+   "description": "Coupon only applies when order total is at or above this value. Leave 0 for no minimum."
+  },
+  {
+   "fieldname": "expiry_date",
+   "fieldtype": "Date",
+   "label": "Expiry Date",
+   "description": "Coupon is invalid after this date. Leave blank for no expiry."
+  }
+ ],
+ "links": [],
+ "module": "Smart Pos",
+ "name": "POS Coupon",
+ "naming_rule": "By fieldname",
+ "autoname": "field:coupon_code",
+ "permissions": [
+  {
+   "create": 1,
+   "delete": 1,
+   "read": 1,
+   "role": "System Manager",
+   "write": 1
+  }
+ ],
+ "search_fields": "coupon_code",
+ "sort_field": "modified",
+ "sort_order": "DESC",
+ "track_changes": 1
+}

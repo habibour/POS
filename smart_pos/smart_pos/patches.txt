@@ -1,0 +1,5 @@
+[pre_model_sync]
+# Add patch paths here when you need data migrations
+# Example: smart_pos.patches.v1_0.my_patch
+
+[post_model_sync]

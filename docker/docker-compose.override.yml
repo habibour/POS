@@ -1,0 +1,16 @@
+# Mount your smart_pos app into the Frappe bench container.
+# Place this file in the frappe_docker/ folder before running `docker compose up`.
+#
+# Usage:
+#   cp docker/docker-compose.override.yml frappe_docker/
+#   cd frappe_docker && docker compose -f pwd.yml -f docker-compose.override.yml up -d
+
+version: "3"
+
+services:
+  backend:
+    volumes:
+      # Mount smart_pos into the bench apps directory
+      - ../smart_pos:/home/frappe/frappe-bench/apps/smart_pos
+    environment:
+      - OPENAI_API_KEY=${OPENAI_API_KEY}

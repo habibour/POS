@@ -31,6 +31,52 @@ standalone React frontend.
 - **Natural language sales insights** — ask "What sold most today?" and get
   a real answer generated from the day's order data
 
+## Engineering Practices Demonstrated
+
+This project was built to exercise the full scope of a Python/ERP-focused
+backend role, not just a single feature:
+
+- **Python web development & API design** — all business logic exposed
+  through versioned, authenticated REST endpoints (`smart_pos/api.py`),
+  with a strict separation between endpoints, controllers, and utilities
+- **ERPNext customization** — `smart_pos` is a custom Frappe app installed
+  alongside ERPNext, with new DocTypes (`POS Item`, `POS Order`,
+  `POS Coupon`, `POS Item Variant`, ...), controller-level lifecycle hooks
+  (`validate` → `before_submit` → `on_submit` → `on_cancel`), and scheduled
+  background tasks — the standard way ERPNext deployments are extended for
+  a specific business
+- **Frappe framework depth** — Document controllers, the Strategy pattern
+  for pluggable coupon discount types, `doc_events`/`scheduler_events`
+  hooks, and site-config-based secrets management
+- **Front-end/back-end integration** — a React + Vite SPA talks to Frappe
+  purely over REST, through a single adapter module (`frontend/src/api/frappe.js`)
+  that isolates every API call from UI components, with Bootstrap 5 for
+  styling
+- **Relational database integrity** — all queries go through Frappe's ORM
+  or parameterized `frappe.db.sql()` (no string-interpolated SQL anywhere),
+  stock checks happen at submission time (not draft creation) to avoid
+  race conditions, and order cancellation restores stock atomically
+- **AI-assisted product features** — OpenAI embeddings for semantic search,
+  GPT-4o-mini for description generation, demand forecasting, cross-sell
+  suggestions, and natural-language sales Q&A — shipped as real product
+  capabilities, not demos
+- **CI/CD & containerized infrastructure** — GitHub Actions pipeline
+  (lint → unit tests → frontend build → Docker Compose validation) gates
+  every push; the full stack (Frappe, MariaDB, Redis) runs from a single
+  `docker compose` definition with the app mounted for live development
+- **Security by default** — every endpoint requires authentication
+  (`allow_guest=False`), secrets (OpenAI key, DB credentials) live in
+  Frappe's encrypted site config rather than `.env` or source, and CORS is
+  explicitly scoped rather than left open
+- **Scalability awareness** — documented in code where the current design
+  has a ceiling (e.g. in-DB JSON embeddings are fine to ~5,000 items, past
+  that the plan is a dedicated vector store or Redis-cached vectors) rather
+  than ignoring the tradeoff
+- **Iteration speed** — catalog management, order returns, and two AI
+  features were each scoped, built, and verified end-to-end against a real
+  running stack in a single working session, using AI-assisted development
+  workflows to keep that pace without cutting corners on testing
+
 ## Tech Stack
 
 | Layer | Technology |
